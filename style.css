@@ -1,0 +1,272 @@
+/* ===========================
+   ExamPrep Global Styles
+   =========================== */
+
+:root {
+    --primary-pink: #ff8fab;
+    --light-pink: #ffb3c1;
+    --pale-pink: #ffe5ec;
+    --sky-blue: #87ceeb;
+    --light-blue: #add8e6;
+    --pale-blue: #e0f6ff;
+    --soft-pink: #ffc2d1;
+
+    /* Dark theme bases */
+    --dark-bg-1: #071023; /* deep navy */
+    --dark-bg-2: #0f1724; /* slightly lighter */
+    --card-bg: rgba(255,255,255,0.03);
+    --card-border: rgba(255,179,193,0.08);
+    --muted: rgba(230,238,248,0.75);
+    --accent-glow-pink: rgba(255,139,171,0.12);
+    --accent-glow-blue: rgba(135,206,235,0.08);
+    --text-light: #e6eef8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Dark page background that keeps blue-pink accents */
+body {
+    background:
+        radial-gradient(400px 300px at 5% 10%, rgba(255,140,171,0.06), transparent 8%),
+        radial-gradient(350px 250px at 95% 90%, rgba(135,206,235,0.05), transparent 10%),
+        linear-gradient(135deg, var(--dark-bg-1) 0%, var(--dark-bg-2) 60%);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Navigation Bar */
+nav {
+    background: rgba(10,14,30,0.55);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255,179,193,0.06);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-link {
+    color: var(--muted) !important;
+    margin: 0 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: var(--primary-pink) !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Footer */
+footer {
+    background: transparent;
+    border-top: 1px solid rgba(255,179,193,0.04);
+    padding: 2rem;
+    margin-top: 4rem;
+    text-align: center;
+    color: rgba(230,238,248,0.65);
+}
+
+/* ===========================
+   Form Styling
+   =========================== */
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    color: var(--text-light);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.form-control {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,179,193,0.12);
+    color: var(--text-light);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.form-control:focus {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,140,171,0.3);
+    box-shadow: 0 0 15px rgba(255, 139, 171, 0.15);
+    color: var(--text-light);
+}
+
+.form-control::placeholder {
+    color: rgba(230,238,248,0.5);
+}
+
+/* Input icon styling */
+.input-group {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sky-blue);
+    pointer-events: none;
+}
+
+.input-group .form-control {
+    padding-right: 2.5rem;
+}
+
+/* ===========================
+   Button Styling
+   =========================== */
+
+.btn-primary-custom {
+    background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+    border: none;
+    color: white;
+    padding: 0.65rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255,139,171,0.08);
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(255,139,171,0.14);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-login {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+    border: none;
+    color: white;
+    padding: 0.85rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 20px rgba(255, 139, 171, 0.2);
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(255, 139, 171, 0.35);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-login:active {
+    transform: translateY(-1px);
+}
+
+/* ===========================
+   Card Styling
+   =========================== */
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: var(--text-light);
+}
+
+.card-subtitle {
+    color: rgba(230,238,248,0.65);
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.stat-number {
+    font-size: 1.4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: rgba(230,238,248,0.55);
+    text-transform: uppercase;
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+
+@media (max-width: 768px) {
+    .nav-link {
+        margin: 0.5rem 0;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+
+    .nav-link {
+        margin: 0.25rem 0;
+        font-size: 0.95rem;
+    }
+}

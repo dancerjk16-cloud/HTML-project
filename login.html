@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ExamPrep - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root{
+            --primary-pink:#ff8fab;
+            --sky-blue:#87ceeb;
+            --dark-bg-1:#071023; 
+            --dark-bg-2:#0f1724; 
+            --text-light:#e6eef8;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            background:
+              radial-gradient(400px 300px at 5% 10%, rgba(255,140,171,0.06), transparent 8%),
+              radial-gradient(350px 250px at 95% 90%, rgba(135,206,235,0.05), transparent 10%),
+              linear-gradient(135deg,var(--dark-bg-1) 0%,var(--dark-bg-2) 60%);
+            color:var(--text-light);
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height:100vh;
+            display:flex;align-items:center;justify-content:center;
+        }
+        .login-container{
+            width:100%;
+            max-width:450px;
+            padding:2rem;
+            z-index:10
+        }
+
+        .login-box{
+            background:rgba(255,255,255,0.03);
+            backdrop-filter:blur(8px);
+            border:1px solid rgba(255,179,193,0.08);
+            border-radius:18px;
+            padding:2.5rem;
+            box-shadow:0 6px 18px rgba(2,6,23,0.6);
+        }
+        
+        .logo{font-size:3rem;
+            margin-bottom:1rem;
+            background:linear-gradient(135deg,var(--primary-pink),var(--sky-blue));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent
+        }
+
+        .login-title{
+            font-size:1.8rem;
+            font-weight:700;
+            background:linear-gradient(135deg,var(--primary-pink),var(--sky-blue));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            margin-bottom:.5rem
+        }
+
+        .form-group{
+            margin-bottom:1.5rem
+        }
+
+        .form-control{
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,179,193,0.12);
+            color:var(--text-light);
+            padding:.75rem 1rem;
+            border-radius:12px;
+            font-size:.95rem
+        }
+
+        .btn-login{
+            width:100%;
+            background:linear-gradient(135deg,var(--primary-pink),var(--sky-blue));
+            border:none;
+            color:#fff;
+            padding:.85rem;
+            border-radius:12px;
+            font-weight:600;
+            letter-spacing:.5px
+        }
+        
+        .forgot-password{
+            color:var(--sky-blue);
+            text-decoration:none
+        }
+        @media (max-width:576px){.login-container{padding:1rem}.login-box{padding:1.5rem}.login-title{font-size:1.5rem}.logo{font-size:2.5rem}}
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header" style="text-align:center;margin-bottom:1.5rem">
+                <div class="logo"><i class="fas fa-graduation-cap"></i></div>
+                <h1 class="login-title">ExamPrep</h1>
+                <p style="color:rgba(230,238,248,0.7)">Welcome back! Login to your account</p>
+            </div>
+
+            <!-- Plain HTML form (no JavaScript). Submits to Dashboard.html -->
+            <form id="loginForm" action="Dashboard.html" method="get" autocomplete="on">
+                <div class="form-group">
+                    <label for="email" style="display:block;margin-bottom:.5rem">Email Address</label>
+                    <input id="email" name="email" type="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" style="display:block;margin-bottom:.5rem">Password</label>
+                    <input id="password" name="password" type="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;font-size:.9rem">
+                    <label style="display:flex;align-items:center;gap:.5rem;color:var(--text-light)">
+                        <input type="checkbox" name="remember" style="accent-color:var(--primary-pink)"/> Remember me
+                    </label>
+                    <a class="forgot-password" href="#forgot">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+
+            <div style="text-align:center;margin-top:1rem;color:rgba(230,238,248,0.8)">
+                Don't have an account? <a href="signup.html" style="color:var(--primary-pink);font-weight:600">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

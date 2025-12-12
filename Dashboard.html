@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamPrep - Question Bank Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary-pink: #ff8fab;
+            --light-pink: #ffb3c1;
+            --pale-pink: #ffe5ec;
+            --sky-blue: #87ceeb;
+            --light-blue: #add8e6;
+            --pale-blue: #e0f6ff;
+            --soft-pink: #ffc2d1;
+
+            /* Dark theme bases */
+            --dark-bg-1: #071023; /* deep navy */
+            --dark-bg-2: #0f1724; /* slightly lighter */
+            --card-bg: rgba(255,255,255,0.03);
+            --card-border: rgba(255,179,193,0.08);
+            --muted: rgba(230,238,248,0.75);
+            --accent-glow-pink: rgba(255,139,171,0.12);
+            --accent-glow-blue: rgba(135,206,235,0.08);
+            --text-light: #e6eef8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Dark page background that keeps blue-pink accents */
+        body {
+            background:
+                radial-gradient(400px 300px at 5% 10%, rgba(255,140,171,0.06), transparent 8%),
+                radial-gradient(350px 250px at 95% 90%, rgba(135,206,235,0.05), transparent 10%),
+                linear-gradient(135deg, var(--dark-bg-1) 0%, var(--dark-bg-2) 60%);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(10,14,30,0.55);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(255,179,193,0.06);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: var(--muted) !important;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-pink) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue), var(--light-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(230,238,248,0.7);
+            margin-bottom: 2rem;
+        }
+
+        .hero-link {
+            color: var(--primary-pink);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+        }
+
+        .hero-link:hover {
+            color: var(--sky-blue);
+            text-decoration: underline;
+        }
+
+        /* Cards Container */
+        .cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Category Cards (dark style) */
+        .category-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 1.75rem;
+            cursor: pointer;
+            transition: all 0.28s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+            box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(255,140,171,0.9), rgba(135,206,235,0.9));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s ease;
+            opacity: 0.95;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255,140,171,0.14);
+            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+            box-shadow: 0 20px 50px rgba(8,12,30,0.6);
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            color: var(--text-light);
+        }
+
+        .card-subtitle {
+            color: rgba(230,238,248,0.65);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 0.9rem 0;
+            border-top: 1px solid rgba(255,179,193,0.04);
+            border-bottom: 1px solid rgba(135,206,235,0.03);
+            margin-bottom: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(230,238,248,0.55);
+            text-transform: uppercase;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-pink), var(--sky-blue));
+            border: none;
+            color: white;
+            padding: 0.65rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255,139,171,0.08);
+            align-self: center;
+            width: 100%;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(255,139,171,0.14);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: transparent;
+            border-top: 1px solid rgba(255,179,193,0.04);
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            color: rgba(230,238,248,0.65);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-link {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-graduation-cap"></i> ExamPrep
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="q_main.html">Questions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1 class="hero-title">ExamPrep</h1>
+        <p class="hero-subtitle">Master Your Exams with Our Comprehensive Question Bank</p>
+        <a href="q_main.html" class="hero-link">Start Practicing</a>
+    </section>
+
+    <!-- Main Content -->
+    <div class="cards-container" id="categories">
+        <div class="category-grid">
+            <!-- Mathematics Card -->
+            <div class="category-card">
+                <div class="card-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3 class="card-title">Mathematics</h3>
+                <p class="card-subtitle">Algebra, Geometry, Calculus & More</p>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-number">450+</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Modules</div>
+                    </div>
+                </div>
+                <a href="q_main.html" class="btn-primary-custom">Explore</a>
+            </div>
+
+            <!-- Science Card -->
+            <div class="category-card">
+                <div class="card-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3 class="card-title">Science</h3>
+                <p class="card-subtitle">Physics, Chemistry & Biology</p>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-number">380+</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">9</div>
+                        <div class="stat-label">Modules</div>
+                    </div>
+                </div>
+                <a href="q_main.html" class="btn-primary-custom">Explore</a>
+            </div>
+
+            <!-- English Card -->
+            <div class="category-card">
+                <div class="card-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3 class="card-title">English</h3>
+                <p class="card-subtitle">Grammar, Literature & Comprehension</p>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-number">320+</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Modules</div>
+                    </div>
+                </div>
+                <a href="q_main.html" class="btn-primary-custom">Explore</a>
+            </div>
+
+            <!-- Coding Card -->
+            <div class="category-card">
+                <div class="card-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3 class="card-title">Programming</h3>
+                <p class="card-subtitle">DSA, Web Dev & Core Concepts</p>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Modules</div>
+                    </div>
+                </div>
+                <a href="q_main.html" class="btn-primary-custom">Explore</a>
+            </div>
+
+            <!-- Aptitude Card -->
+            <div class="category-card">
+                <div class="card-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="card-title">Aptitude</h3>
+                <p class="card-subtitle">Logical & Analytical Reasoning</p>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-number">400+</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Modules</div>
+                    </div>
+                </div>
+                <a href="q_main.html" class="btn-primary-custom">Explore</a>
+            </div>
+
+            <!-- General Knowledge Card -->
+            <div class="category-card">
+                <div class="card-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3 class="card-title">General Knowledge</h3>
+                <p class="card-subtitle">History, Geography & Current Affairs</p>
+                <div class="card-stats">
+                    <div class="stat">
+                        <div class="stat-number">550+</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">11</div>
+                        <div class="stat-label">Modules</div>
+                    </div>
+                </div>
+                <a href="q_main.html" class="btn-primary-custom">Explore</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="about">
+        <p>&copy; 2025 ExamPrep. All rights reserved. | Designed for your academic success</p>
+    </footer>
+
+    <!-- Removed bootstrap JS to eliminate all scripts -->
+</body>
+</html>
